@@ -1,20 +1,23 @@
 # See: 
 # https://docs.siderolabs.com/talos/v1.14/platform-specific-installations/boot-assets
 # https://factory.talos.dev/
-# Disk image:
-# https://factory.talos.dev/image/8da9288269158668418bcaff7eb8f7d1eb1829090021fbf6dba69b15e79811a8/v1.14.2/nocloud-amd64.raw.xz
-# ISO:
-# https://factory.talos.dev/image/8da9288269158668418bcaff7eb8f7d1eb1829090021fbf6dba69b15e79811a8/v1.14.2/nocloud-amd64.iso
+# Disk Image
+# https://factory.talos.dev/image/f14e686e2866d5de5c7589e027d8ab51fba3727cd2d4a373ed4cf18446dcb676/v1.14.7/nocloud-amd64.raw.xz
+# ISO
+# https://factory.talos.dev/image/f14e686e2866d5de5c7589e027d8ab51fba3727cd2d4a373ed4cf18446dcb676/v1.14.7/nocloud-amd64.iso
 # Image:
-# factory.talos.dev/nocloud-installer/8da9288269158668418bcaff7eb8f7d1eb1829090021fbf6dba69b15e79811a8:v1.14.2
+# factory.talos.dev/nocloud-installer/f14e686e2866d5de5c7589e027d8ab51fba3727cd2d4a373ed4cf18446dcb676:v1.14.7
 customization:
-    extraKernelArgs:
-        - net.ifnames=0
+    embeddedMachineConfiguration: |-
+        apiVersion: v1alpha1
+        kind: HostnameConfig
+        auto: off
+        hostname: compute-xlarge
     systemExtensions:
         officialExtensions:
             - siderolabs/btrfs
             - siderolabs/iscsi-tools
-            - siderolabs/nvidia-container-toolkit-lts
-            - siderolabs/nvidia-open-gpu-kernel-modules-lts
+            - siderolabs/nvidia-container-toolkit-production
+            - siderolabs/nvidia-open-gpu-kernel-modules-production
             - siderolabs/qemu-guest-agent
             - siderolabs/util-linux-tools
