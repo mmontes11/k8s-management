@@ -56,7 +56,6 @@ nodeIP:
     - 10.0.0.29/32
 labels:
   node.mmontes.io/type: compute-xlarge
-  nvidia.com/gpu.present: "true"
 ---
 apiVersion: v1alpha1
 kind: KubeletConfig
